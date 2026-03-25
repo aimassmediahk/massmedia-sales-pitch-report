@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mass Media 網頁設計 - 客戶提案報告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.7; color: #333; background: #f5f7fa; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 30px; text-align: center; border-radius: 15px; margin-bottom: 30px; }
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .subtitle { font-size: 1.3em; opacity: 0.95; }
+        .date { opacity: 0.85; font-size: 0.95em; margin-top: 15px; }
+        .card { background: white; border-radius: 12px; padding: 35px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .card h2 { color: #667eea; font-size: 1.6em; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
+        .card h3 { color: #444; font-size: 1.25em; margin: 25px 0 15px; }
+        .card h4 { color: #555; font-size: 1.1em; margin: 20px 0 10px; }
+        .tag { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 6px 14px; border-radius: 20px; font-size: 0.9em; margin: 4px; }
+        .tag.highlight { background: #fff3e0; color: #e65100; }
+        .tag.info { background: #e3f2fd; color: #1565c0; }
+        .client-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .info-box { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #667eea; }
+        .info-box strong { color: #667eea; display: block; margin-bottom: 8px; }
+        .section { margin: 30px 0; }
+        .section-title { font-size: 1.3em; color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #667eea; display: inline-block; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; color: #333; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        .metric { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .metric:last-child { border-bottom: none; }
+        .metric-name { font-weight: 500; }
+        .metric-value { font-size: 1.4em; font-weight: bold; color: #667eea; }
+        .metric-change { font-size: 0.9em; color: #4caf50; margin-left: 10px; }
+        .insight-box { background: linear-gradient(135deg, #667eea08 0%, #764ba208 100%); border: 1px solid #667eea20; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .insight-box h4 { color: #667eea; margin-bottom: 15px; }
+        .recommendation { background: #f0f7ff; border: 1px solid #d0e3ff; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .recommendation h4 { color: #1976d2; margin-bottom: 15px; }
+        .recommendation ul { margin-left: 20px; }
+        .recommendation li { margin: 10px 0; }
+        .priority-tag { font-size: 0.85em; padding: 4px 10px; border-radius: 4px; margin-left: 10px; }
+        .priority-tag.high { background: #ffebee; color: #c62828; }
+        .priority-tag.medium { background: #fff3e0; color: #e65100; }
+        .priority-tag.low { background: #e8f5e9; color: #2e7d32; }
+        .content-calendar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
+        .day-content { background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 3px solid #667eea; }
+        .day-content .day { font-weight: bold; color: #667eea; margin-bottom: 8px; }
+        .content-type { font-size: 0.9em; color: #666; margin-bottom: 5px; }
+        .content-idea { font-size: 0.95em; }
+        .cta-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; margin: 30px 0; }
+        .cta-box h3 { color: white; margin-bottom: 15px; }
+        .cta-box p { opacity: 0.95; margin-bottom: 20px; }
+        .cta-button { display: inline-block; background: white; color: #667eea; padding: 15px 40px; border-radius: 30px; font-weight: bold; text-decoration: none; margin: 10px; }
+        footer { text-align: center; padding: 30px; color: #666; font-size: 0.95em; }
+        .logo-area { text-align: center; margin-bottom: 20px; }
+        .logo-area img { max-height: 60px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1 style="font-size: 1.8em;">📊</h1>
+            </div>
+            <h1>Mass Media 網頁設計</h1>
+            <h2>客戶提案報告</h2>
+            <p class="subtitle">全面數碼營銷方案 | 網頁設計 + 社交媒體 + SEO</p>
+            <p class="date">報告日期: 2026年3月25日</p>
+        </header>
+
+        <!-- 客戶資料 -->
+        <div class="card">
+            <h2>📋 客戶資料</h2>
+            <div class="client-info">
+                <div class="info-box">
+                    <strong>公司名稱</strong>
+                    Mass Media 網頁設計有限公司
+                </div>
+                <div class="info-box">
+                    <strong>網址</strong>
+                    www.massmedia.com.hk
+                </div>
+                <div class="info-box">
+                    <strong>電話</strong>
+                    2997 7799
+                </div>
+                <div class="info-box">
+                    <strong>行業</strong>
+                    網頁設計 / 網店開發 / SEO
+                </div>
+            </div>
+        </div>
+
+        <!-- 網站現狀分析 -->
+        <div class="card">
+            <h2>🔍 網站現狀分析</h2>
+            
+            <h3>公司簡介</h3>
+            <p>Mass Media 是香港首家專注 WordPress 的網頁設計公司，提供一站式網頁製作服務，包括域名、寄存、開發及優化。擁有超過400個客戶案例，強調「明碼實價、一次性收費」的透明收費模式。</p>
+            
+            <h3>主要服務範疇</h3>
+            <div style="margin: 20px 0;">
+                <span class="tag">WordPress 網頁設計</span>
+                <span class="tag">網店系統</span>
+                <span class="tag">SEO 搜尋引擎優化</span>
+                <span class="tag">響應式網頁設計</span>
+                <span class="tag">網上推廣廣告</span>
+                <span class="tag">AI SEO 智能優化</span>
+            </div>
+
+            <h3>獨特賣點 (USP)</h3>
+            <table>
+                <tr>
+                    <th>賣點</th>
+                    <th>說明</th>
+                </tr>
+                <tr>
+                    <td>🏆 香港首家 WordPress 專門公司</td>
+                    <td>市場先行者，專業形象突出</td>
+                </tr>
+                <tr>
+                    <td>💰 明碼實價、一次性收費</td>
+                    <td>無隱藏費用，客戶信心保障</td>
+                </tr>
+                <tr>
+                    <td>🤖 AI SEO 智能優化</td>
+                    <td>配合智能工具，教客戶做 SEO</td>
+                </tr>
+                <tr>
+                    <td>💯 SEO 不成功不收費</td>
+                    <td>獨特保證，降低客戶風險</td>
+                </tr>
+                <tr>
+                    <td>📈 400+ 客戶案例</td>
+                    <td>豐富經驗，信任度高</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 市場競爭分析 -->
+        <div class="card">
+            <h2>📊 市場競爭分析</h2>
+            
+            <h3>主要競爭對手</h3>
+            <table>
+                <tr>
+                    <th>競爭對手</th>
+                    <th>優勢</th>
+                    <th>劣勢</th>
+                </tr>
+                <tr>
+                    <td><strong>網頁皇 (WebKing)</strong></td>
+                    <td>25年歷史、數千案例、低價套餐</td>
+                    <td>傳統做法、欠創新</td>
+                </tr>
+                <tr>
+                    <td><strong>Bingo (HK)</strong></td>
+                    <td>100人團隊、8,000網站、Google伙伴</td>
+                    <td>價格較高、中小企客群弱</td>
+                </tr>
+                <tr>
+                    <td><strong>香港網頁集團</strong></td>
+                    <td>一站式 O2O 服務、規模大</td>
+                    <td>定位大型企業</td>
+                </tr>
+                <tr>
+                    <td><strong>天盈達 (KaniTech)</strong></td>
+                    <td>手寫程式技術強</td>
+                    <td>WordPress 專門性弱</td>
+                </tr>
+            </table>
+
+            <div class="insight-box">
+                <h4>💡 市場洞察</h4>
+                <p>香港網頁設計市場競爭激烈，大型競爭對手注重規模，而 <strong>Mass Media 的最大優勢在於「WordPress 專門 + AI SEO + 透明定價」的差异化定位</strong>，正好切中中小企客戶的核心需求：專業、平價、易管理。</p>
+            </div>
+        </div>
+
+        <!-- 數碼營銷建議 -->
+        <div class="card">
+            <h2>🎯 數碼營銷策略建議</h2>
+
+            <h3>1. 社交媒體策略</h3>
+            <table>
+                <tr>
+                    <th>平台</th>
+                    <th>策略</th>
+                    <th>發布頻率</th>
+                </tr>
+                <tr>
+                    <td><strong>Facebook</strong></td>
+                    <td>客戶案例展示、服務介紹、優惠資訊</td>
+                    <td>每週 3-4 篇</td>
+                </tr>
+                <tr>
+                    <td><strong>Instagram</strong></td>
+                    <td>網站設計作品、Reels 教學、團隊日常</td>
+                    <td>每週 3-4 篇 + 5 Stories</td>
+                </tr>
+                <tr>
+                    <td><strong>YouTube</strong></td>
+                    <td>網頁設計教學、SEO 知識分享</td>
+                    <td>每月 2-4 條</td>
+                </tr>
+                <tr>
+                    <td><strong>LinkedIn</strong></td>
+                    <td>B2B 企業形象、專業文章</td>
+                    <td>每週 2-3 篇</td>
+                </tr>
+            </table>
+
+            <h3>2. 內容支柱 (Content Pillars)</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                <div class="insight-box">
+                    <h4>📁 作品展示</h4>
+                    <p>網站/網店案例展示，Before/After 對比</p>
+                </div>
+                <div class="insight-box">
+                    <h4>📚 知識教學</h4>
+                    <p>WordPress 教學、SEO 知識、網頁設計貼士</p>
+                </div>
+                <div class="insight-box">
+                    <h4>⭐ 客戶評價</h4>
+                    <p>真實客戶評價、Case Study、成功故事</p>
+                </div>
+                <div class="insight-box">
+                    <h4>🏷️ 優惠資訊</h4>
+                    <p>限時優惠、節日推廣、首次體驗價</p>
+                </div>
+            </div>
+
+            <h3>3. SEO 關鍵字策略</h3>
+            <table>
+                <tr>
+                    <th>關鍵字類別</th>
+                    <th>目標關鍵字</th>
+                    <th>難度</th>
+                </tr>
+                <tr>
+                    <td>核心關鍵字</td>
+                    <td>香港網頁設計、網頁設計公司</td>
+                    <td><span class="priority-tag medium">中</span></td>
+                </tr>
+                <tr>
+                    <td>長尾關鍵字</td>
+                    <td>WordPress 網頁設計公司、網店設計報價</td>
+                    <td><span class="priority-tag low">低</span></td>
+                </tr>
+                <tr>
+                    <td>品牌關鍵字</td>
+                    <td>Mass Media 網頁設計</td>
+                    <td><span class="priority-tag low">低</span></td>
+                </tr>
+                <tr>
+                    <td>行業關鍵字</td>
+                    <td>中小企網站設計、SEO 服務香港</td>
+                    <td><span class="priority-tag medium">中</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 內容日曆示例 -->
+        <div class="card">
+            <h2>📅 內容日曆示例 (每月)</h2>
+            
+            <h3>Week 1</h3>
+            <div class="content-calendar">
+                <div class="day-content">
+                    <div class="day">星期一</div>
+                    <div class="content-type">📁 作品展示</div>
+                    <div class="content-idea">「網店設計案例 - 服裝店轉型成功」</div>
+                </div>
+                <div class="day-content">
+                    <div class="day">星期三</div>
+                    <div class="content-type">📚 知識教學</div>
+                    <div class="content-idea">「5分鐘教你做好SEO基礎」</div>
+                </div>
+                <div class="day-content">
+                    <div class="day">星期五</div>
+                    <div class="content-type">🏷️ 優惠資訊</div>
+                    <div class="content-idea">「網頁設計限時優惠 - 8折起」</div>
+                </div>
+            </div>
+
+            <h3>Week 2</h3>
+            <div class="content-calendar">
+                <div class="day-content">
+                    <div class="day">星期一</div>
+                    <div class="content-type">⭐ 客戶評價</div>
+                    <div class="content-idea">「客戶真實評價 - 網站流量提升200%」</div>
+                </div>
+                <div class="day-content">
+                    <div class="day">星期三</div>
+                    <div class="content-type">📚 知識教學</div>
+                    <div class="content-idea">「WordPress 後台教學 - 咁樣更新內容」</div>
+                </div>
+                <div class="day-content">
+                    <div class="day">星期五</div>
+                    <div class="content-type">📁 作品展示</div>
+                    <div class="content-idea">「響應式網站 - 手機睇一樣靚」</div>
+                </div>
+            </div>
+
+            <h3>Week 3-4</h3>
+            <div class="content-calendar">
+                <div class="day-content">
+                    <div class="content-type">📹 Reels/短影片</div>
+                    <div class="content-idea">「網站製作過程 Timelapse」</div>
+                </div>
+                <div class="day-content">
+                    <div class="content-type">📹 Reels/短影片</div>
+                    <div class="content-idea">「SEO vs Google Ads 應該點樣揀」</div>
+                </div>
+                <div class="day-content">
+                    <div class="content-type">📹 Reels/短影片</div>
+                    <div class="content-idea">「成功案例訪問 - 客戶訪問」</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提案內容 -->
+        <div class="card">
+            <h2>💼 提案服務內容</h2>
+            
+            <table>
+                <tr>
+                    <th>服務項目</th>
+                    <th>內容</th>
+                    <th>預期效果</th>
+                </tr>
+                <tr>
+                    <td><strong>網頁設計/改版</strong></td>
+                    <td>全新品牌形象網站 (WordPress)</td>
+                    <td>專業形象提升、轉換率提升</td>
+                </tr>
+                <tr>
+                    <td><strong>SEO 優化</strong></td>
+                    <td>AI SEO + 內容優化</td>
+                    <td>關鍵字排名提升、流量增長</td>
+                </tr>
+                <tr>
+                    <td><strong>社交媒體</strong></td>
+                    <td>Facebook/IG 帳戶營運</td>
+                    <td>品牌曝光、粉絲增長、互動提升</td>
+                </tr>
+                <tr>
+                    <td><strong>內容營銷</strong></td>
+                    <td>每月Blog + 短影片</td>
+                    <td>建立專業形象、引導查詢</td>
+                </tr>
+                <tr>
+                    <td><strong>Google Ads</strong></td>
+                    <td>關鍵字廣告投放</td>
+                    <td>即時曝光、精準獲客</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 行動呼籲 -->
+        <div class="cta-box">
+            <h3>🚀 立即行動</h3>
+            <p> siap 打造專屬於您的數碼營銷方案</p>
+            <div>
+                <a href="tel:29977799" class="cta-button">📞 致電: 2997 7799</a>
+                <a href="https://www.massmedia.com.hk" class="cta-button">🌐 了解更多</a>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Mass Media</strong> - 香港網頁設計專家</p>
+            <p>📞 2997 7799 | ✉️ info@massmedia.com.hk</p>
+            <p style="margin-top: 15px; opacity: 0.7;">報告由 Mass Media AI 助手生成 | 2026年3月25日</p>
+        </footer>
+    </div>
+</body>
+</html>
